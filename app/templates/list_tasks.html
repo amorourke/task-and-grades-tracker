@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}List Task{% endblock %}
+
+{% block content %}
+<h1>All tasks</h1>
+<div>
+    <h2>Uncompleted Tasks</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">Title</th>
+                <th scope="col">Details</th>
+                <th scope="col">Done Date</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            {% for task in uncompleted %}
+            <tr>
+                <td>{{ task.title }}</td>
+                <td>{{ task.details }}</td>
+                <td>{{ task.done_date }}</td>
+                <td><button type="button" class="btn btn-primary"><a class="nav-link" href="{{ url_for('update_task', task_id=task.id) }}">Edit Task</a></button></td>
+                <td><form method="POST" action="{{ url_for('complete_task', task_id=task.id) }}">{{ form.csrf_token }}{{ form.submit() }}</form></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div>
+    <h2>Completed Tasks</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">Title</th>
+                <th scope="col">Details</th>
+                <th scope="col">Done Date</th>
+                <th scope="col"></th>
+
+            </tr>
+        </thead>
+        <tbody>
+            {% for task in completed %}
+            <tr>
+                <td>{{ task.title }}</td>
+                <td>{{ task.details }}</td>
+                <td>{{ task.done_date }}</td>
+                <td><button type="button" class="btn btn-primary"><a class="nav-link" href="{{ url_for('update_task', task_id=task.id) }}">Edit Task</a></button></td>
+
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

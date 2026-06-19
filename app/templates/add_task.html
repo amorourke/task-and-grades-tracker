@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Add Task{% endblock %}
+
+{% block content %}
+    <h1>Please add a task</h1>
+
+    <form method="POST" novalidate>
+        {{ form.csrf_token }}
+
+        {{ form.title.label(class="form-label") }}
+        {{ form.title(class="form-control") }}
+        {{ form.details.label(class="form-label") }}
+        {{ form.details(class="form-control") }}
+        <div class="input-field">
+        {{ form.completed.label(class="form-check-label") }}
+        {{ form.completed(class="form-check-input") }}
+        </div>
+        {{ form.done_date.label(class="form-label") }}
+        {{ form.done_date(class="form-control", type="date") }}
+        {{ form.submit() }}
+    </form>
+{% endblock %}

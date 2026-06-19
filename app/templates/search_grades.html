@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Add Grade{% endblock %}
+
+{% block content %}
+    <h1>Please Add Your Grade</h1>
+
+    <form method="GET" novalidate>
+        {{ form.csrf_token }}
+        {{ form.email.label(class="form-label") }}
+        {{ form.email(class="form-control") }}
+        {{ form.submit() }}
+    </form>
+
+{% if grades %}
+    <div>
+        <h1>Grades</h1>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Grade</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for grade in grades %}
+                <tr>
+                    <td>{{ grade.name }}</td>
+                    <td>{{ grade.email }}</td>
+                    <td>{{ grade.grade }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endif %}
+{% endblock %}
